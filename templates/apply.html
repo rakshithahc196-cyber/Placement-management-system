@@ -11,12 +11,33 @@
             <label>Select Your Student ID</label>
             <select name="student_id" class="form-control" required>
                 {% for student in students %}
-                <option value="{{ student['id'] }}">{{ student['id'] }} - {{ student['name'] }} ({{ student['branch'] }}, CGPA: {{ student['cgpa'] }})</option>
+                <option value="{{ student['id'] }}">
+                    {{ student['id'] }} - {{ student['name'] }} ({{ student['branch'] }}, CGPA: {{ student['cgpa'] }})
+                </option>
                 {% endfor %}
             </select>
         </div>
         <button type="submit" class="btn btn-primary">Apply</button>
     </form>
+    <hr>
+    <h5>Eligibility Preview</h5>
+    <table class="table table-bordered">
+        <tr><th>Student</th><th>Branch</th><th>CGPA</th><th>Eligibility</th></tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student['name'] }}</td>
+            <td>{{ student['branch'] }}</td>
+            <td>{{ student['cgpa'] }}</td>
+            <td>
+                {% if student['cgpa'] >= drive['eligibility_cgpa'] and student['branch'] == drive['eligible_branch'] %}
+                    <span class="badge bg-success">Eligible</span>
+                {% else %}
+                    <span class="badge bg-danger">Not Eligible</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
     <a href="/drives" class="btn btn-secondary mt-3">Back to Drives</a>
 </body>
 </html>

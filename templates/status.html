@@ -7,15 +7,37 @@
 <body class="container mt-5">
     <h2>Application Status</h2>
     <table class="table table-bordered">
-        <tr><th>Student</th><th>Company</th><th>Status</th></tr>
+        <tr><th>Student</th><th>Company</th><th>Status</th><th>Update</th></tr>
         {% for app in applications %}
         <tr>
             <td>{{ app['name'] }}</td>
             <td>{{ app['company_name'] }}</td>
-            <td>{{ app['status'] }}</td>
+            <td>
+                {% if app['status'] == 'Selected' %}
+                    <span class="badge bg-success">Selected</span>
+                {% elif app['status'] == 'Rejected' %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% elif app['status'] == 'Shortlisted' %}
+                    <span class="badge bg-warning text-dark">Shortlisted</span>
+                {% else %}
+                    <span class="badge bg-secondary">Applied</span>
+                {% endif %}
+            </td>
+            <td>
+                <form method="POST" action="/update_status/{{ app['id'] }}" class="d-flex">
+                    <select name="status" class="form-control form-control-sm me-2">
+                        <option value="Applied">Applied</option>
+                        <option value="Shortlisted">Shortlisted</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                </form>
+            </td>
         </tr>
         {% endfor %}
     </table>
     <a href="/" class="btn btn-secondary">Back Home</a>
+    <a href="/dashboard" class="btn btn-info">View Dashboard</a>
 </body>
 </html>

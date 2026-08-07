@@ -75,8 +75,9 @@ def apply(drive_id):
         return render_template('apply_result.html', message=message)
 
     students = conn.execute('SELECT * FROM students').fetchall()
+    drive = conn.execute('SELECT * FROM drives WHERE id = ?', (drive_id,)).fetchone()
     conn.close()
-    return render_template('apply.html', drive_id=drive_id, students=students)
+    return render_template('apply.html', drive_id=drive_id, students=students, drive=drive)
 
 @app.route('/status')
 def status():
@@ -89,6 +90,26 @@ def status():
     ''').fetchall()
     conn.close()
     return render_template('status.html', applications=applications)
+
+@app.route('/update_status/<int:app_id>', methods=['POST'])
+def update_status(app_id):
+    new_status = request.form['status']
+    conn = get_db_connection()
+    conn.execute('UPDATE applications SET status = ? WHERE id = ?', (new_status, app_id))
+    conn.commit()
+    conn.close()
+    return redirect('/status')
+
+@app.route('/dashboard')
+def dashboard():
+    conn = get_db_connection()
+    total_students = conn.execute('SELECT COUNT(*) FROM students').fetchone()[0]
+    total_drives = conn.execute('SELECT COUNT(*) FROM drives').fetchone()[0]
+    total_applications = conn.execute('SELECT COUNT(*) FROM applications').fetchone()[0]
+    total_selected = conn.execute("SELECT COUNT(*) FROM applications WHERE status = 'Selected'").fetchone()[0]
+    conn.close()
+    return render_template('dashboard.html', total_students=total_students, total_drives=total_drives,
+                            total_applications=total_applications, total_selected=total_selected)
 
 if __name__ == '__main__':
     app.run(debug=True)
