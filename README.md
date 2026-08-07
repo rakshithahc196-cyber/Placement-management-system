@@ -16,7 +16,10 @@ Colleges manually track student eligibility, company drives, and application sta
 - Student registration with branch and CGPA details
 - Admin can post company drives with eligibility criteria (minimum CGPA, branch)
 - Students can apply to drives; system automatically checks eligibility before allowing application
-- Application status tracking (Applied / Shortlisted / Selected)
+- Eligibility preview table showing all students' eligible/not-eligible status for each drive before applying
+- Application status tracking with color-coded badges (Applied / Shortlisted / Selected / Rejected)
+- Admin can update application status directly from the status page
+- Dashboard showing summary statistics: total students, total drives, total applications, total selected
 - Standalone C module demonstrating eligibility filtering logic using structs and conditional filtering
 
 ## How It Works
@@ -24,7 +27,8 @@ Colleges manually track student eligibility, company drives, and application sta
 2. Admin posts a new placement drive with eligibility criteria.
 3. Student views available drives and applies.
 4. System checks CGPA and branch against the drive's requirements before confirming the application.
-5. Application status is visible to both student and admin.
+5. Admin updates application status as the process progresses.
+6. Dashboard shows real-time summary statistics of the entire placement process.
 
 ## Database Schema
 - **students**: id, name, branch, cgpa, resume_link
@@ -43,13 +47,13 @@ Then open `http://127.0.0.1:5000` in your browser.
 `eligibility.c` demonstrates the core eligibility-filtering logic using C structs and loops — takes a minimum CGPA input and prints all eligible students. Compiled and tested independently to showcase core programming concepts alongside the web application.
 
 ## Screenshots
-*(Add screenshots of your home page, registration form, drives list, and status page here)*
+*(Add screenshots of your home page, registration form, drives list, apply page, status page, and dashboard here)*
 
 ## Future Improvements
 - Login authentication for students and admin
 - Email notifications on status updates
 - Resume upload instead of link
-- Analytics dashboard for placement statistics
+- Duplicate application prevention
 
 ## Team
 *(Add your team members' names here)*
