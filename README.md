@@ -52,6 +52,26 @@ Then open `http://127.0.0.1:5000` in your browser.
 - Resume upload instead of link
 - Duplicate application prevention
 
+## 📸 Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Register Page
+![Register Page](screenshots/register.png)
+
+### Drives Page
+![Drives Page](screenshots/drives.png)
+
+### Apply Page
+![Apply Page](screenshots/apply.png)
+
+### Status Page
+![Status Page](screenshots/status.png)
+
+### Dashboard Page
+![Dashboard Page](screenshots/dashboard.png)
+
 ## Team
 - Rakshitha H C - ECE
 - Thrupthi M N - ECE
