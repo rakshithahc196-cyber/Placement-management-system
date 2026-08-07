@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+    <h2>Apply to Drive</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label>Select Your Student ID</label>
+            <select name="student_id" class="form-control" required>
+                {% for student in students %}
+                <option value="{{ student['id'] }}">{{ student['id'] }} - {{ student['name'] }} ({{ student['branch'] }}, CGPA: {{ student['cgpa'] }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Apply</button>
+    </form>
+    <a href="/drives" class="btn btn-secondary mt-3">Back to Drives</a>
+</body>
+</html>
