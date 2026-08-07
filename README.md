@@ -55,22 +55,22 @@ Then open `http://127.0.0.1:5000` in your browser.
 ## 📸 Screenshots
 
 ### Home Page
-![Home Page](screenshots/home.png)
+![Home](screenshots/home.jpeg)
 
 ### Register Page
-![Register Page](screenshots/register.png)
+![Register](screenshots/register.jpeg)
 
 ### Drives Page
-![Drives Page](screenshots/drives.png)
+![Drives](screenshots/drives.jpeg)
 
 ### Apply Page
-![Apply Page](screenshots/apply.png)
+![Apply](screenshots/apply.jpeg)
 
 ### Status Page
-![Status Page](screenshots/status.png)
+![Status](screenshots/status.jpeg)
 
 ### Dashboard Page
-![Dashboard Page](screenshots/dashboard.png)
+![Dashboard](screenshots/dashboard.jpeg)
 
 ## Team
 - Rakshitha H C - ECE
